@@ -1,0 +1,106 @@
+{
+	"license": "MIT",
+	"name": "@turystack/nestjs-idempotency",
+	"description": "Idempotency keys for repeatable requests and redeliverable events, on a DynamoDB table of their own, on Redis or in memory.",
+	"private": false,
+	"version": "2.0.0",
+	"type": "module",
+	"packageManager": "pnpm@10.12.3",
+	"sideEffects": false,
+	"main": "./dist/index.js",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js",
+			"default": "./dist/index.js"
+		},
+		"./runner": {
+			"types": "./dist/runner.d.ts",
+			"import": "./dist/runner.js",
+			"default": "./dist/runner.js"
+		},
+		"./table": {
+			"types": "./dist/table.d.ts",
+			"import": "./dist/table.js",
+			"default": "./dist/table.js"
+		}
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"engines": {
+		"node": ">=20"
+	},
+	"files": [
+		"dist"
+	],
+	"scripts": {
+		"build": "tsc -p tsconfig.build.json && tsc-alias -p tsconfig.build.json",
+		"typecheck": "tsc --noEmit",
+		"services:down": "docker compose down -v",
+		"services:up": "docker compose up -d --wait",
+		"test": "vitest run",
+		"test:cov": "vitest run --coverage",
+		"test:e2e": "vitest run --config vitest.e2e.config.ts",
+		"lint": "biome lint ./src",
+		"format": "biome format --write ./src",
+		"check": "biome check ./src",
+		"check:fix": "biome check --write ./src",
+		"prepack": "pnpm run build"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/turystack/nestjs-idempotency.git"
+	},
+	"peerDependencies": {
+		"@aws-sdk/client-dynamodb": "^3.0.0",
+		"@nestjs/common": "^11.0.0",
+		"@nestjs/core": "^11.0.0",
+		"@turystack/exceptions": "^1.2.0",
+		"@turystack/nestjs-config": "^1.1.0",
+		"ioredis": "^5.0.0",
+		"reflect-metadata": "^0.2.0"
+	},
+	"peerDependenciesMeta": {
+		"@aws-sdk/client-dynamodb": {
+			"optional": true
+		},
+		"ioredis": {
+			"optional": true
+		}
+	},
+	"devDependencies": {
+		"@aws-sdk/client-dynamodb": "3.1174.0",
+		"@biomejs/biome": "2.5.4",
+		"@nestjs/common": "^11.0.0",
+		"@nestjs/core": "^11.0.0",
+		"@nestjs/testing": "^11.0.0",
+		"@turystack/exceptions": "^1.2.0",
+		"@turystack/nestjs-config": "^1.1.0",
+		"@turystack/nestjs-server": "^1.4.0",
+		"@types/node": "^25.5.0",
+		"@vitest/coverage-v8": "^4.1.10",
+		"ioredis": "^5.0.0",
+		"reflect-metadata": "^0.2.2",
+		"tsc-alias": "^1.9.1",
+		"typescript": "^7.0.2",
+		"vite": "^8.1.5",
+		"vitest": "^4.1.10",
+		"zod": "^4.0.0"
+	},
+	"turystack": {
+		"catalog": {
+			"level": "when-needed",
+			"area": "Events, notices and routines",
+			"purpose": "Never runs the same request twice, and gives the repeat the same answer",
+			"useWhen": "Repeating the request causes harm: a sale, a charge, something sent",
+			"instead": "A read, or a write that ends the same when repeated; a message is already handled by nestjs-events",
+			"requires": "DynamoDB, the default, with a table of its own",
+			"approval": {
+				"redis": "The `redis` adapter, for keys written so often that the latency or the cost of DynamoDB was measured as the problem"
+			}
+		}
+	}
+}
