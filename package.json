@@ -3,7 +3,7 @@
 	"name": "@turystack/nestjs-idempotency",
 	"description": "Idempotency keys for repeatable requests and redeliverable events, on a DynamoDB table of their own, on Redis or in memory.",
 	"private": false,
-	"version": "2.0.0",
+	"version": "2.0.1",
 	"type": "module",
 	"packageManager": "pnpm@10.12.3",
 	"sideEffects": false,
